@@ -1,0 +1,63 @@
+name: Encerrar demonstração
+
+on:
+  schedule:
+    # Execuções programadas após o prazo de 12 horas (horários em UTC).
+    # Publicação prevista: 2026-12-26T19:40:00Z (Brasília: 26/12 às 16h40).
+    # Encerramento: 2026-12-27T07:40:00Z (Brasília: 27/12, às 04h40 (horário de Brasília)).
+    # As três execuções são reforços logo após o vencimento: 27/12 07h43 UTC, 27/12 08h13 UTC, 27/12 09h43 UTC.
+    - cron: '43 7 27 12 *'
+    - cron: '13 8 27 12 *'
+    - cron: '43 9 27 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  encerrar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Verificar se o prazo terminou
+        id: prazo
+        env:
+          EVENTO: ${{ github.event_name }}
+        run: |
+          AGORA=$(date -u +%s)
+          PRAZO=$(date -u -d "2026-12-27T07:40:00Z" +%s)
+          if [ "$AGORA" -ge "$PRAZO" ] || [ "$EVENTO" = "workflow_dispatch" ]; then
+            echo "fechar=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "fechar=false" >> "$GITHUB_OUTPUT"
+            echo "Ainda dentro do prazo de 12 horas. Nada será alterado."
+          fi
+
+      - name: Preparar a página de encerramento
+        if: steps.prazo.outputs.fechar == 'true'
+        run: |
+          mkdir -p aviso
+          cp _encerramento/index.html aviso/index.html
+          printf 'User-agent: *\nDisallow: /\n' > aviso/robots.txt
+
+      - name: Enviar a página de encerramento
+        if: steps.prazo.outputs.fechar == 'true'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: aviso
+
+      - name: Publicar encerramento
+        id: deployment
+        if: steps.prazo.outputs.fechar == 'true'
+        uses: actions/deploy-pages@v4

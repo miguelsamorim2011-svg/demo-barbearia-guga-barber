@@ -27,7 +27,7 @@ Site de demonstração não oficial para a barbearia **Guga Barber**, na QN 209,
 
 ## Fontes e avisos
 
-- Dados públicos do perfil no Google Maps (endereço, telefone, nota 5,0 com 167 avaliações, horários, acessibilidade e selo de acolhimento à comunidade LGBTQ+), consultados em 26/12/2026.
+- Dados públicos do perfil no Google Maps (endereço, telefone, nota 5,0 com 167 avaliações, horários e acessibilidade), consultados em 26/12/2026.
 - Trechos de avaliações públicas do Google Maps, com opiniões e resultados individuais que podem variar. A menção a plano de assinatura (R$ 120 / cortes ilimitados) vem de uma avaliação pública e deve ser confirmada diretamente com a barbearia.
 - Fotografias reais obtidas do perfil público da barbearia no Google Maps: equipe cortando na tesoura (topo e capa), salão com cadeiras e mural, mesa de sinuca, panorama do interior, fachada na QN 209, degradê, barba e detalhe de tesoura (P&B). Nenhuma imagem foi gerada por IA nem obtida de banco de imagens.
 - O mapa estático é uma captura do mapa incorporado do Google Maps nas coordenadas da barbearia (Plus Code 4VCW+57 Samambaia Norte).
